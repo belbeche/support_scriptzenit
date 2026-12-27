@@ -11,7 +11,7 @@ resume: "Trois vérifications rapides, puis la bonne façon de nous prévenir. N
 
 ## Prévenez-nous
 
-Connectez-vous à votre espace, ouvrez [Demander de l’aide](https://axishumain.fr/atelier/aide) et choisissez le sujet **« Mon site ne fonctionne pas »**. C’est ce sujet qui déclenche la réponse sous 4 heures : avec « Autre chose », le délai annoncé est de 48 heures.
+Connectez-vous à votre espace, ouvrez [Demander de l’aide](https://axishumain.fr/atelier/aide) et choisissez le sujet **« Mon site ne fonctionne pas »**. C’est ce sujet qui déclenche la réponse sous 4 heures : avec « Autre chose », le délai annoncé est d’un jour ouvré.
 
 Dites-nous :
 

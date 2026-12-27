@@ -17,4 +17,4 @@ Dans [Demander de l’aide](https://axishumain.fr/atelier/aide), prenez le sujet
 - **Ajouter ou retirer une prestation** : donnez son nom, une phrase d’explication, et le prix si vous l’affichez.
 - **Ajouter une page** : dites à quoi elle sert et ce que le visiteur doit y trouver.
 
-Nous répondons sous 48 heures.
+Nous répondons sous un jour ouvré.

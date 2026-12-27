@@ -9,8 +9,8 @@
 </div>
 <div class="tableau">
 <h2>Votre sujet, notre délai de réponse</h2>
-<ul>{% for s in sujets %}<li class="{{ s.delai < 24 ? 'vite' }}">{% if s.guide %}<a href="{{ path('guide', {slug: s.guide}) }}">{% else %}<a href="#ecrire">{% endif %}<b>{{ s.nom }}</b><span>{{ s.delai }} heures</span><i aria-hidden="true"></i></a></li>{% endfor %}</ul>
-<p>Ce sont les délais affichés dans votre espace, à partir de l’envoi de la demande.</p>
+<ul>{% for s in sujets %}<li class="{{ s.vite ? 'vite' }}">{% if s.guide %}<a href="{{ path('guide', {slug: s.guide}) }}">{% else %}<a href="#ecrire">{% endif %}<b>{{ s.nom }}</b><span>{{ s.delai }}</span><i aria-hidden="true"></i></a></li>{% endfor %}</ul>
+<p>Ce sont les délais affichés dans votre espace, à partir de l’envoi de la demande. Un devis chiffré arrive sous 48 heures.</p>
 </div>
 </div></section>
 {% if themes %}<section class="cadre guides" id="guides" aria-labelledby="t-guides"><h2 id="t-guides">Faire soi-même, pas à pas</h2><div class="themes">{{ include('public/_themes.html.twig') }}</div></section>{% endif %}

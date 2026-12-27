@@ -16,18 +16,21 @@ use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 /** Ce que voit le public : trouver la réponse seul, ou savoir où écrire. */
 final class AideController extends AbstractController
 {
+    private const URGENT = '4 heures';
+    private const QUESTION = '1 jour ouvré';
+
     /**
      * Les sujets et les délais annoncés dans l'espace client d'axishumain.fr
      * (App\Saas\Entity\DemandeAide::sujets et delaiHeures). Si l'un change
      * là-bas, il change ici.
      */
     private const SUJETS = [
-        ['Mon site ne fonctionne pas', 4, 'mon-site-ne-fonctionne-pas'],
-        ['Mon nom de domaine', 4, 'nom-de-domaine'],
-        ['Corriger un texte, changer une photo', 48, 'changer-un-texte-ou-une-photo'],
-        ['Horaires, téléphone, prestations, pages', 48, 'horaires-prestations-et-pages'],
-        ['Facturation ou abonnement', 48, 'facture-et-abonnement'],
-        ['Autre chose', 48, 'bien-decrire-sa-demande'],
+        ['Mon site ne fonctionne pas', self::URGENT, 'mon-site-ne-fonctionne-pas'],
+        ['Mon nom de domaine', self::URGENT, 'nom-de-domaine'],
+        ['Corriger un texte, changer une photo', self::QUESTION, 'changer-un-texte-ou-une-photo'],
+        ['Horaires, téléphone, prestations, pages', self::QUESTION, 'horaires-prestations-et-pages'],
+        ['Facturation ou abonnement', self::QUESTION, 'facture-et-abonnement'],
+        ['Autre chose', self::QUESTION, 'bien-decrire-sa-demande'],
     ];
 
     public function __construct(private readonly GuideRepository $guides, private readonly EntityManagerInterface $em)
@@ -40,7 +43,7 @@ final class AideController extends AbstractController
         $publies = array_column($this->guides->createQueryBuilder('g')->select('g.slug')->where('g.publie = true')->getQuery()->getArrayResult(), 'slug');
 
         return $this->render('public/accueil.html.twig', [
-            'sujets' => array_map(static fn (array $s) => ['nom' => $s[0], 'delai' => $s[1], 'guide' => \in_array($s[2], $publies, true) ? $s[2] : null], self::SUJETS),
+            'sujets' => array_map(static fn (array $s) => ['nom' => $s[0], 'delai' => $s[1], 'vite' => self::URGENT === $s[1], 'guide' => \in_array($s[2], $publies, true) ? $s[2] : null], self::SUJETS),
             'themes' => $this->themes(),
         ]);
     }
