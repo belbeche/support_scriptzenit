@@ -117,7 +117,7 @@ final class ClientTest extends Socle
         $f = $this->client->getCrawler()->selectButton('Envoyer ma demande')->form();
         self::assertSame('Le site est blanc depuis ce matin.', $f['contenu']->getValue(), 'le texte est gardé');
         $this->client->submit($f, ['sujet' => 'panne']);
-        self::assertResponseRedirects('/mes-demandes/aide/'.$ref.'#fin');
+        self::assertResponseRedirects('/mes-demandes/aide/'.$ref);
         $x = $this->ecrits()[0]['corps'];
         self::assertSame(['aide', 'garage-martin', 'panne', null], [$x['source'], $x['cible'], $x['sujet'], $x['fichier']]);
         self::assertStringEndsWith('/clients/compte-1/demandes', $this->ecrits()[0]['adresse']);
@@ -144,7 +144,7 @@ final class ClientTest extends Socle
         $envoi('ticket:un-autre-projet');
         self::assertResponseStatusCodeSame(422, 'un projet qui n’est pas le sien');
         $envoi('ticket:'.self::CHOIX['projets'][0]['cle']);
-        self::assertResponseRedirects('/mes-demandes/ticket/'.$d['ref'].'#fin');
+        self::assertResponseRedirects('/mes-demandes/ticket/'.$d['ref']);
         self::assertSame(['nom' => 'plan.txt', 'donnees' => base64_encode('mon plan')], $this->ecrits()[0]['corps']['fichier']);
         @unlink($chemin);
     }

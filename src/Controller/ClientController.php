@@ -140,7 +140,7 @@ final class ClientController extends AbstractController
         $ici = $this->synchro->inscrire($x);
         $this->addFlash('ok', $ici ? $bravo : $bravo.' Elle apparaît dans la liste d’ici quelques minutes.');
 
-        return $ici ? $this->redirectToRoute('client_demande', ['source' => $x['source'], 'ref' => $x['ref'], '_fragment' => 'fin'], 303) : $this->redirectToRoute('client_demandes', [], 303);
+        return $ici ? $this->redirectToRoute('client_demande', ['source' => $x['source'], 'ref' => $x['ref']], 303) : $this->redirectToRoute('client_demandes', [], 303);
     }
 
     private function verifier(Request $r, Client $moi, string $texte, string $source): ?string

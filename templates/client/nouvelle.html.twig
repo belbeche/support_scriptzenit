@@ -12,7 +12,7 @@
 {% if choix.projets %}<optgroup label="Un devis ou un projet">{% for p in choix.projets %}{% set v = 'ticket:' ~ p.cle %}<option value="{{ v }}"{{ v == pour ? ' selected' }}>{{ p.nom }}</option>{% endfor %}</optgroup>{% endif %}
 <option value="aide:"{{ 'aide:' == pour ? ' selected' }}>Autre chose : mon compte, une question</option></select></div>
 <div class="champ sujet"><label for="sujet">Le sujet</label><select id="sujet" name="sujet" aria-describedby="a-sujet"><option value="">Choisissez</option>{% for s in choix.sujets %}<option value="{{ s.cle }}"{{ s.cle == sujet ? ' selected' }}>{{ s.nom }} (réponse sous {{ s.delai }})</option>{% endfor %}</select><p class="aide" id="a-sujet">Une panne ou un nom de domaine passe devant : prenez le bon sujet.</p></div>
-<div class="champ"><label for="contenu">Que faut-il faire ?</label><textarea id="contenu" name="contenu" rows="8" minlength="10" maxlength="4000" required data-brouillon="client-nouvelle" aria-describedby="a-contenu">{{ texte }}</textarea><p class="aide" id="a-contenu">Pour un texte à corriger, recopiez-le tel qu’il est, puis dites ce qu’il doit devenir. N’envoyez jamais de mot de passe.</p></div>
+<div class="champ"><label for="message">Que faut-il faire ?</label><textarea id="message" name="contenu" rows="8" minlength="10" maxlength="4000" required data-brouillon="client-nouvelle" aria-describedby="a-contenu">{{ texte }}</textarea><p class="aide" id="a-contenu">Pour un texte à corriger, recopiez-le tel qu’il est, puis dites ce qu’il doit devenir. N’envoyez jamais de mot de passe.</p></div>
 {% if choix.projets %}{{ include('client/_fichier.html.twig') }}{% endif %}
 <button class="btn">Envoyer ma demande</button></form>
 {% endif %}

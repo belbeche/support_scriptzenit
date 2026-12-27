@@ -20,6 +20,16 @@ php -S 127.0.0.1:8012 -t public
 
 Le mot de passe s'affiche une seule fois. Changez-le dans « Mon compte ».
 
+## L'espace des clients
+
+`/mes-demandes` : le client y lit nos réponses, continue la conversation et fait une nouvelle demande. Il utilise son compte axishumain.fr ; aucun mot de passe de client ne passe ici.
+
+1. `/entrer` tire un « état » au sort et envoie vers axishumain.fr.
+2. Le client s'y connecte et revient sur `/entree` avec un code valable une minute et une fois (`src/Client/Entree.php`).
+3. Ce que le client écrit part aussitôt sur axishumain.fr, qui garde l'original, puis sa copie est rangée ici. Si axishumain.fr ne répond pas, son texte reste dans le formulaire.
+
+Une demande est à celui dont le numéro de compte (`dossier.client_ref`) correspond, jamais à une adresse e-mail. Le client ne voit ni les notes ni les réponses pas encore parties.
+
 ## La liaison avec axishumain.fr
 
 axishumain.fr garde l'original de chaque demande. Le support en tient une copie de travail.
