@@ -11,7 +11,7 @@ Vous ne voyez pas ce que vous cherchez ? Changez de niveau en haut de la page. C
 
 ## Nous le demander
 
-Dans [Demander de l’aide](https://axishumain.fr/atelier/aide), prenez le sujet le plus proche :
+Dans [Demander de l’aide](https://support.axishumain.fr/mes-demandes/nouvelle), prenez le sujet le plus proche :
 
 - **Modifier mes horaires ou mon téléphone** : donnez la semaine complète, jours fermés compris.
 - **Ajouter ou retirer une prestation** : donnez son nom, une phrase d’explication, et le prix si vous l’affichez.

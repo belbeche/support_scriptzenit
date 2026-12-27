@@ -11,7 +11,7 @@ Le nom de domaine, c’est votre adresse, par exemple `martin-plomberie.fr`. Il 
 2. Connectez-vous chez ce vendeur et regardez la date de fin.
 3. Si vous avez changé un réglage récemment, notez lequel avant de le remettre.
 
-Si le nom est bien payé, écrivez-nous avec le sujet **« Mon nom de domaine »** dans [Demander de l’aide](https://axishumain.fr/atelier/aide). Nous répondons sous 4 heures.
+Si le nom est bien payé, écrivez-nous avec le sujet **« Mon nom de domaine »** dans [Demander de l’aide](https://support.axishumain.fr/mes-demandes/nouvelle). Nous répondons sous 4 heures.
 
 ## Vous venez de l’acheter
 

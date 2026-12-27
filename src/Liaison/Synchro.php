@@ -86,6 +86,37 @@ class Synchro
         }
     }
 
+    /**
+     * Range tout de suite ce que le client vient d'écrire, sans attendre la relève.
+     *
+     * Une relève est peut-être déjà en train de lire la même demande : on lui
+     * laisse trois secondes, puis on la laisse s'en charger.
+     *
+     * @param array<string, mixed> $x
+     */
+    public function inscrire(array $x): bool
+    {
+        $verrou = $this->verrous->createLock('liaison-releve', 60);
+        for ($n = 0; !$verrou->acquire(); ++$n) {
+            if ($n >= 15) {
+                return false;
+            }
+            usleep(200000);
+        }
+        try {
+            $this->em->clear(); // la relève a pu écrire pendant qu'on attendait
+            $this->ranger($x);
+
+            return true;
+        } catch (\Throwable $e) {
+            $this->logger->error('Demande bien reçue par axishumain.fr, pas encore copiée ici : '.$e->getMessage(), ['exception' => $e]);
+
+            return false;
+        } finally {
+            $verrou->release();
+        }
+    }
+
     /** Fait partir ce qui attend. Dans un dossier, l'ordre est gardé : une réponse coincée retient les suivantes. */
     public function envoyer(?Dossier $seulement = null, int $max = 50): void
     {
@@ -210,6 +241,7 @@ class Synchro
         $d->priorite = mb_strtolower(mb_substr((string) $x['priorite'], 0, 40));
         $d->clientNom = $this->court($x['client']['nom'] ?: 'Client');
         $d->clientCourriel = $x['client']['courriel'] ? mb_strtolower($x['client']['courriel']) : null;
+        $d->clientRef = $x['client']['ref'] ?? null;
         $d->creeLe = $this->date($x['creeLe']) ?? $d->creeLe;
         $d->echeance = $this->date($x['echeance']);
         $d->dernierLe = $d->creeLe;

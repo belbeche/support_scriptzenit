@@ -103,3 +103,15 @@ label{font-weight:600}
 @media(max-width:44rem){.haut nav{width:100%;gap:.2rem 1.2rem}.haut nav .btn{margin-left:auto;min-height:2.6rem;padding-inline:1rem}.ecrire dl div{grid-template-columns:1fr}.ecrire dd a{margin-left:0;padding:.35rem 0}
 .boite a{grid-template-columns:minmax(0,1fr) auto;gap:.2rem 1rem}.boite .quoi{grid-column:1/-1;grid-row:2}.filtre{flex-wrap:wrap;flex:1 1 100%}.filtre select,.filtre input{flex:1 1 100%}.messages li{max-width:96%}.outils{align-items:stretch}.onglets{gap:.2rem 1.2rem}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* L'espace du client : une colonne de lecture, l'état à droite. */
+.client main{padding-block:1.6rem 5rem;min-height:60vh}.client h1{font-size:clamp(1.9rem,4vw,2.7rem);letter-spacing:-.03em;margin-top:.6rem;overflow-wrap:anywhere}
+.client .bas form{margin:0}.client .bas .lien{color:#fff;padding:0}.haut .btn[aria-current]{text-decoration:none!important}
+.echange{max-width:44rem}.echange .chapo{margin-bottom:1.8rem}
+.suivi{list-style:none;margin-top:1.8rem;border-top:3px solid var(--marine)}.suivi li{border-bottom:1px solid var(--trait);background:#fff}
+.suivi a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.3rem 2rem;align-items:center;padding:1.1rem 1.2rem;color:inherit;text-decoration:none}.suivi a:hover{background:#EAF7FB}
+.suivi b{font-weight:600;font-size:1.12rem;overflow-wrap:anywhere}.suivi small{display:block;color:var(--gris);font-size:1rem;font-weight:400}
+.ou{padding-left:1rem;border-left:5px solid var(--orange);font-weight:600}.ou--attente_client{border-color:var(--cyan)}.ou--resolu{border-color:var(--trait);color:var(--gris);font-weight:400}
+.rien{margin-top:1.8rem;max-width:36rem}.rien .btn{margin-top:.6rem}
+.nouvelle:has(#pour option[value^="ticket:"]:checked) .sujet,.nouvelle:has(#pour option[value^="aide:"]:checked) .fichier{display:none}
+@media(max-width:44rem){.suivi a{grid-template-columns:minmax(0,1fr)}.ou{margin-top:.3rem;padding-left:.7rem}}

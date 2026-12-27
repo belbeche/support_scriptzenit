@@ -4,12 +4,14 @@ declare(strict_types=1);
 
 namespace App\Liaison;
 
+use App\Client\Client;
+use App\Entity\Dossier;
 use App\Entity\Envoi;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Contracts\HttpClient\Exception\ExceptionInterface;
 use Symfony\Contracts\HttpClient\HttpClientInterface;
 
-/** Les quatre questions que le support sait poser à axishumain.fr. */
+/** Tout ce que le support sait demander à axishumain.fr. */
 class Portail
 {
     private const RACINE = '/api/support/v1';
@@ -49,8 +51,42 @@ class Portail
             : $this->appeler('POST', $chemin.'/etat', ['etat' => $e->contenu]))['dossier'];
     }
 
+    /** Échange le code rapporté par un client contre son nom. Le code ne sert qu'une fois. */
+    public function entree(string $code): Client
+    {
+        $c = $this->appeler('POST', '/entree', ['code' => $code])['client'];
+
+        return new Client((string) $c['ref'], (string) $c['nom'], (string) $c['courriel']);
+    }
+
+    /** @return array{sites: list<array{cle: string, nom: string}>, projets: list<array{cle: string, nom: string}>, sujets: list<array{cle: string, nom: string, delai: string, presse: bool}>} */
+    public function choix(string $client): array
+    {
+        return $this->appeler('GET', '/clients/'.$client.'/choix');
+    }
+
     /**
-     * @param array<string, string>|null $donnees
+     * @param array<string, mixed> $x
+     *
+     * @return array<string, mixed> la demande créée
+     */
+    public function demander(string $client, array $x): array
+    {
+        return $this->appeler('POST', '/clients/'.$client.'/demandes', $x)['dossier'];
+    }
+
+    /**
+     * @param array<string, mixed> $x
+     *
+     * @return array<string, mixed> la demande avec le nouveau message
+     */
+    public function continuer(string $client, Dossier $d, array $x): array
+    {
+        return $this->appeler('POST', '/clients/'.$client.'/dossiers/'.$d->source.'/'.$d->ref.'/messages', $x)['dossier'];
+    }
+
+    /**
+     * @param array<string, mixed>|null $donnees
      *
      * @return array<string, mixed>
      */

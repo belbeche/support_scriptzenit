@@ -32,7 +32,7 @@ final class PagesTest extends Socle
         self::assertGreaterThan(9, \count($liens));
         foreach ([...$liens, '/confidentialite', '/recherche', '/robots.txt', '/sitemap.xml'] as $l) {
             $this->client->request('GET', $l);
-            self::assertResponseIsSuccessful($l);
+            str_starts_with($l, '/mes-demandes') ? self::assertResponseRedirects('/entrer?vers='.strtok($l, '?')) : self::assertResponseIsSuccessful($l);
         }
         self::assertStringContainsString('/guides/facture-et-abonnement', (string) $this->client->getResponse()->getContent());
         self::assertResponseHeaderSame('X-Content-Type-Options', 'nosniff');

@@ -22,4 +22,4 @@ Il est mis hors ligne et son contenu est gardé **90 jours**. Pendant ce temps, 
 
 ## Une question sur un montant
 
-Choisissez le sujet **« Facturation ou abonnement »** dans [Demander de l’aide](https://axishumain.fr/atelier/aide), avec le numéro ou la date de la facture. Les règles complètes sont dans [les conditions générales](https://axishumain.fr/cguv).
+Choisissez le sujet **« Facturation ou abonnement »** dans [Demander de l’aide](https://support.axishumain.fr/mes-demandes/nouvelle), avec le numéro ou la date de la facture. Les règles complètes sont dans [les conditions générales](https://axishumain.fr/cguv).

@@ -18,4 +18,4 @@ Prenez-la en plein jour. Si on reconnaît quelqu’un, demandez-lui son accord.
 
 ## Nous le demander
 
-Dans [Demander de l’aide](https://axishumain.fr/atelier/aide), choisissez « Corriger un texte » ou « Ajouter ou changer une photo ». Recopiez le texte tel qu’il est aujourd’hui, puis dites ce qu’il doit devenir. Nous répondons sous un jour ouvré.
+Dans [Demander de l’aide](https://support.axishumain.fr/mes-demandes/nouvelle), choisissez « Corriger un texte » ou « Ajouter ou changer une photo ». Recopiez le texte tel qu’il est aujourd’hui, puis dites ce qu’il doit devenir. Nous répondons sous un jour ouvré.

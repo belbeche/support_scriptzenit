@@ -11,6 +11,8 @@ framework:
         cookie_httponly: true
         cookie_samesite: lax
         gc_maxlifetime: 28800
+    rate_limiter:
+        client_ecrit: { policy: sliding_window, limit: 30, interval: '1 hour' }
 
 when@prod:
     framework:

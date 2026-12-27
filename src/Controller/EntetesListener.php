@@ -24,7 +24,7 @@ final class EntetesListener
         if ($e->getRequest()->isSecure()) {
             $h->set('Strict-Transport-Security', 'max-age=31536000');
         }
-        if (str_starts_with($e->getRequest()->getPathInfo(), '/console')) {
+        if (preg_match('~^/(console|mes-demandes|entrer|entree|connexion)(/|$)~', $e->getRequest()->getPathInfo())) {
             $h->set('X-Robots-Tag', 'noindex, nofollow');
             $h->set('Cache-Control', 'no-store, private');
         }

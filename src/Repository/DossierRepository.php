@@ -43,6 +43,12 @@ final class DossierRepository extends ServiceEntityRepository
         return new Paginator($q->addOrderBy('d.id', 'ASC')->setFirstResult(($page - 1) * self::PAR_PAGE)->setMaxResults(self::PAR_PAGE), false);
     }
 
+    /** @return list<Dossier> */
+    public function duClient(string $ref): array
+    {
+        return $this->createQueryBuilder('d')->where('d.clientRef = :r')->setParameter('r', $ref)->orderBy('d.dernierLe', 'DESC')->addOrderBy('d.id', 'DESC')->setMaxResults(200)->getQuery()->getResult();
+    }
+
     /** @return array<string, int> */
     public function compter(): array
     {

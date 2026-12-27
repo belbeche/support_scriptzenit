@@ -1,0 +1,9 @@
+{% extends 'client/_base.html.twig' %}{% set rubrique = 'liste' %}
+{% block titre %}Mes demandes, support AxisHumain{% endblock %}
+{% block contenu %}
+<h1>Mes demandes</h1>
+{% if dossiers %}<ul class="suivi">{% for d in dossiers %}<li><a href="{{ path('client_demande', {source: d.source, ref: d.ref}) }}">
+<span class="quoi"><b>{{ d.objet }}</b><small>{{ d.projet ?: 'Votre compte' }}, {{ d.dernierLe|depuis }}</small></span>
+<span class="ou ou--{{ d.etat }}">{{ d.etatClient }}{% if d.etat == 'a_traiter' and d.echeance and not d.dejaRepondu and not d.enRetard %}<small>avant le {{ d.echeance|date('d/m à H:i') }}</small>{% endif %}</span></a></li>{% endfor %}</ul>
+{% else %}<div class="rien"><p><b>Vous n’avez encore rien demandé.</b></p><p>Une faute à corriger, une photo à changer, un site en panne : écrivez-le comme vous le diriez au téléphone.</p><p><a class="btn" href="{{ path('client_nouvelle') }}">Écrire au support</a></p></div>{% endif %}
+{% endblock %}

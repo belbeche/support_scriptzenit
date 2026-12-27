@@ -1,0 +1,7 @@
+{% extends 'base.html.twig' %}
+{% block titre %}Connexion, support AxisHumain{% endblock %}
+{% block meta %}<meta name="robots" content="noindex">{% endblock %}
+{% block page %}<main id="contenu" class="porte"><img src="{{ asset('logo.svg') }}" alt="" width="56" height="56"><h1>{{ sorti ? 'Vous êtes déconnecté du support' : 'Vos demandes' }}</h1>
+{% if not sorti %}{% for m in app.flashes('entree') %}<p class="erreur" role="alert">{{ m }}</p>{% endfor %}{% endif %}
+{% if sorti %}<p>Votre compte reste ouvert sur axishumain.fr. Sur un ordinateur partagé, <a href="{{ axis }}/deconnexion">fermez-le aussi</a>.</p><p><a class="btn" href="{{ path('accueil') }}">Retour aux guides</a></p>
+{% else %}<p>Vous utilisez votre compte AxisHumain. Le mot de passe se tape sur axishumain.fr, puis vous revenez ici.</p><p><a class="btn" href="{{ path('client_entrer') }}">Me connecter</a></p>{% endif %}</main>{% endblock %}

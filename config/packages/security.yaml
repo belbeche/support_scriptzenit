@@ -5,11 +5,21 @@ security:
     providers:
         agents:
             entity: { class: App\Entity\Agent, property: courriel }
+        clients:
+            id: App\Client\Clients
 
     firewalls:
         dev:
             pattern: ^/(_profiler(/|$)|(_wdt|assets|build)/)
             security: false
+        # L'espace des clients a sa propre session : être de l'équipe n'y change rien, et inversement.
+        client:
+            pattern: ^/(mes-demandes|entrer|entree|connexion)(/|$)
+            lazy: true
+            provider: clients
+            custom_authenticators: [App\Client\Entree]
+            entry_point: App\Client\Entree
+            logout: { path: /mes-demandes/fermer, target: accueil, invalidate_session: false, enable_csrf: true }
         main:
             lazy: true
             provider: agents
@@ -29,6 +39,7 @@ security:
     access_control:
         - { path: ^/console/connexion$, roles: PUBLIC_ACCESS }
         - { path: ^/console, roles: ROLE_AGENT }
+        - { path: ^/mes-demandes, roles: ROLE_CLIENT }
 
 when@test:
     security:

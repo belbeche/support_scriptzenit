@@ -3,18 +3,23 @@ titre: "Suivre ma demande et répondre"
 theme: mes-demandes
 resume: "Où lire notre réponse, comment continuer la conversation, et ce que veut dire chaque état."
 ---
-Chaque réponse vous est envoyée par e-mail et reste dans votre espace sur axishumain.fr.
+Toutes vos demandes sont dans [Mes demandes](https://support.axishumain.fr/mes-demandes), sur ce site. Vous vous connectez avec votre compte AxisHumain, le même que sur axishumain.fr.
 
-## Pour un site en ligne
+## Lire notre réponse
 
-Ouvrez [Demander de l’aide](https://axishumain.fr/atelier/aide). Vos demandes récentes et nos réponses sont sur cette page. Pour ajouter quelque chose, envoyez une nouvelle demande sur le même sujet.
+Chaque réponse s’affiche dans la demande et part aussi à votre adresse e-mail. Le lien de l’e-mail ouvre la bonne demande.
 
-## Pour un devis ou un projet
+## Continuer la conversation
 
-Ouvrez [vos tickets](https://axishumain.fr/voir-tickets/aide) et choisissez la demande. Tout l’échange est là, daté, et vous pouvez répondre.
+Ouvrez la demande, écrivez votre message en bas, envoyez. Si la demande était terminée, votre message la rouvre.
 
-Si la demande était terminée, votre réponse la rouvre.
+## Ce que veut dire chaque état
+
+- **Reçue, réponse à venir** : nous l’avons, la date limite de notre réponse est affichée.
+- **Nous avons répondu** : à vous de lire, et de continuer si besoin.
+- **Nous lisons votre message** : vous avez écrit après notre réponse.
+- **Terminée** : c’est fait. Vous pouvez encore écrire.
 
 ## Je n’ai pas reçu d’e-mail
 
-Regardez dans les indésirables, puis ouvrez votre espace : la réponse y est affichée même si l’e-mail s’est perdu.
+Regardez dans les indésirables, puis ouvrez [Mes demandes](https://support.axishumain.fr/mes-demandes) : la réponse y est affichée même si l’e-mail s’est perdu.

@@ -77,7 +77,7 @@ final class AideController extends AbstractController
     #[Route('/robots.txt', name: 'robots', methods: ['GET'])]
     public function robots(): Response
     {
-        return new Response("User-agent: *\nDisallow: /console\nDisallow: /recherche\nSitemap: ".$this->generateUrl('plan', [], UrlGeneratorInterface::ABSOLUTE_URL)."\n", 200, ['Content-Type' => 'text/plain; charset=UTF-8']);
+        return new Response("User-agent: *\nDisallow: /console\nDisallow: /mes-demandes\nDisallow: /entrer\nDisallow: /recherche\nSitemap: ".$this->generateUrl('plan', [], UrlGeneratorInterface::ABSOLUTE_URL)."\n", 200, ['Content-Type' => 'text/plain; charset=UTF-8']);
     }
 
     #[Route('/sitemap.xml', name: 'plan', methods: ['GET'])]

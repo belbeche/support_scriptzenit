@@ -20,6 +20,7 @@ use Doctrine\ORM\Mapping as ORM;
 #[ORM\UniqueConstraint(fields: ['source', 'ref'])]
 #[ORM\Index(fields: ['etat', 'dernierLe'])]
 #[ORM\Index(fields: ['clientCourriel'])]
+#[ORM\Index(fields: ['clientRef'])]
 class Dossier
 {
     public const A_TRAITER = 'a_traiter';
@@ -48,6 +49,10 @@ class Dossier
 
     #[ORM\Column(length: 180, nullable: true)]
     public ?string $clientCourriel = null;
+
+    /** Le compte du client sur axishumain.fr. C'est lui, et pas l'e-mail, qui dit à qui est la demande. */
+    #[ORM\Column(length: 36, nullable: true)]
+    public ?string $clientRef = null;
 
     #[ORM\Column]
     public \DateTimeImmutable $creeLe;
@@ -97,6 +102,17 @@ class Dossier
     {
         // L'échéance vaut pour la première réponse, pas pour toute la conversation.
         return self::A_TRAITER === $this->etat && null !== $this->echeance && $this->echeance < new \DateTimeImmutable() && !$this->dejaRepondu();
+    }
+
+    /** L'état, dit au client. */
+    public function etatClient(): string
+    {
+        return match (true) {
+            self::RESOLU === $this->etat => 'Terminée',
+            self::ATTENTE === $this->etat => 'Nous avons répondu',
+            $this->dejaRepondu() => 'Nous lisons votre message',
+            default => 'Reçue, réponse à venir',
+        };
     }
 
     public function dejaRepondu(): bool

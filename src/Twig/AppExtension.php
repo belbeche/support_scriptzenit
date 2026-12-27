@@ -48,6 +48,15 @@ final class AppExtension
         return null === $x ? 'à l’instant' : ($s < 0 ? 'il y a ' : 'dans ').$x;
     }
 
+    /** Le texte d'un message, avec des liens qu'on peut suivre. Le reste est neutralisé. */
+    #[AsTwigFilter('message', isSafe: ['html'])]
+    public function message(string $texte): string
+    {
+        $h = htmlspecialchars($texte, \ENT_QUOTES | \ENT_SUBSTITUTE, 'UTF-8');
+
+        return nl2br((string) preg_replace('~https://[^\s<>"]+[^\s<>".,;:!?)]~u', '<a href="$0" rel="nofollow noopener">$0</a>', $h));
+    }
+
     /** @return array<string, int> */
     #[AsTwigFunction('comptes')]
     public function comptes(): array

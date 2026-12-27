@@ -1,0 +1,16 @@
+{% extends 'client/_base.html.twig' %}
+{% block titre %}{{ d.objet }}, support AxisHumain{% endblock %}
+{% block contenu %}
+<p class="fil"><a href="{{ path('client_demandes') }}">Mes demandes</a></p>
+<div class="echange">
+<h1>{{ d.objet }}</h1>
+<p class="chapo">{{ d.etatClient }}{% if d.etat == 'a_traiter' and d.echeance and not d.dejaRepondu and not d.enRetard %} avant le {{ d.echeance|date('d/m/Y à H:i') }}{% endif %}.{% if d.projet %} Concerne {{ d.projet }}.{% endif %}</p>
+<ol class="messages">{% for m in d.messages %}<li class="{{ m.auteur }}"><p class="signe"><b>{{ m.auteur == 'support' ? m.nom : 'Vous' }}</b>{% if m.le %} <time datetime="{{ m.le|date('c') }}">{{ m.le|date('d/m/Y à H:i') }}</time>{% endif %}</p><div>{{ m.contenu|message }}</div></li>{% endfor %}</ol>
+<form id="fin" class="repondre" method="post" enctype="multipart/form-data"><input type="hidden" name="_token" value="{{ csrf_token('client') }}"><input type="hidden" name="cle" value="{{ cle }}">
+<div class="champ"><label for="contenu">{{ d.etat == 'resolu' ? 'Quelque chose à ajouter ? Votre message rouvre la demande.' : 'Votre message' }}</label>
+{% if erreur %}<p class="erreur" id="e-contenu" role="alert">{{ erreur }}</p>{% endif %}
+<textarea id="contenu" name="contenu" rows="6" minlength="10" maxlength="4000" required data-brouillon="client-{{ d.ref }}"{% if erreur %} aria-describedby="e-contenu"{% endif %}>{{ texte }}</textarea></div>
+{% if d.source == 'ticket' %}{{ include('client/_fichier.html.twig') }}{% endif %}
+<button class="btn">Envoyer</button></form>
+</div>
+{% endblock %}

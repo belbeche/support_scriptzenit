@@ -7,4 +7,4 @@
 <div class="champ"><label for="courriel">Adresse e-mail</label><input id="courriel" type="email" name="courriel" value="{{ dernier }}" autocomplete="username" required autofocus></div>
 <div class="champ"><label for="mdp">Mot de passe</label><input id="mdp" type="password" name="mot_de_passe" autocomplete="current-password" required></div>
 <button class="btn">Se connecter</button></form>
-<p>Vous êtes client ? <a href="{{ axis }}/connexion">Votre espace est sur axishumain.fr</a>.</p></main>{% endblock %}
+<p>Vous êtes client ? <a href="{{ path('client_demandes') }}">Vos demandes sont ici</a>.</p></main>{% endblock %}

@@ -17,4 +17,4 @@ Videz le champ et enregistrez : le texte d’origine revient.
 
 Tant que vous n’avez pas touché **« Mettre en ligne »**, vos clients voient toujours l’ancienne version. Vous pouvez essayer sans risque.
 
-Si vous ne retrouvez pas ce que vous aviez, [demandez-nous](https://axishumain.fr/atelier/aide) en disant ce qui a disparu et à quel moment.
+Si vous ne retrouvez pas ce que vous aviez, [demandez-nous](https://support.axishumain.fr/mes-demandes/nouvelle) en disant ce qui a disparu et à quel moment.
