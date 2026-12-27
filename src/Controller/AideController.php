@@ -21,7 +21,7 @@ final class AideController extends AbstractController
 
     /**
      * Les sujets et les délais annoncés dans l'espace client d'axishumain.fr
-     * (App\Saas\Entity\DemandeAide::sujets et delaiHeures). Si l'un change
+     * (App\Saas\Entity\DemandeAide::sujets et App\Support\Delais). Si l'un change
      * là-bas, il change ici.
      */
     private const SUJETS = [
