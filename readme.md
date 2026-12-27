@@ -27,7 +27,8 @@ axishumain.fr garde l'original de chaque demande. Le support en tient une copie 
 1. Une demande bouge sur axishumain.fr : il note le numéro de l'événement et fait signe (`POST /liaison/signe`).
 2. Le support vient lire ce qui a changé depuis son dernier numéro.
 3. L'agent répond : la réponse est d'abord enregistrée ici, puis envoyée avec une clé unique. Si axishumain.fr est en panne, elle repart plus tard, sans jamais arriver en double.
-4. Une tâche planifiée rattrape les signes perdus, et relit tout une fois par jour. Une demande effacée là-bas est effacée ici.
+4. La page « Plateforme » de la console montre l'état d'axishumain.fr : audit, sites, incidents, tâches. On peut y vérifier les sites, faire refaire les pages, renvoyer les courriels et mettre en pause cinq tâches sans risque. Le reste se règle dans l'administration d'axishumain.fr.
+5. Une tâche planifiée rattrape les signes perdus, et relit tout une fois par jour. Une demande effacée là-bas est effacée ici.
 
 Chaque appel est signé, daté et ne sert qu'une fois. Ni téléphone, ni adresse, ni montant ne passent.
 

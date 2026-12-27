@@ -9,7 +9,7 @@ use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Contracts\HttpClient\Exception\ExceptionInterface;
 use Symfony\Contracts\HttpClient\HttpClientInterface;
 
-/** Les quatre questions que le support sait poser à axishumain.fr. */
+/** Tout ce que le support sait demander à axishumain.fr. */
 class Portail
 {
     private const RACINE = '/api/support/v1';
@@ -49,8 +49,26 @@ class Portail
             : $this->appeler('POST', $chemin.'/etat', ['etat' => $e->contenu]))['dossier'];
     }
 
+    /** @return array<string, mixed> contrôles, sites, incidents, tâches */
+    public function plateforme(): array
+    {
+        return $this->appeler('GET', '/gestion');
+    }
+
+    /** @return array{dit: string, etat: array<string, mixed>} */
+    public function geste(string $geste, string $agent): array
+    {
+        return $this->appeler('POST', '/gestion/'.$geste, ['agent' => $agent]);
+    }
+
+    /** @return array{dit: string, etat: array<string, mixed>} */
+    public function tache(string $cle, bool $pause, string $agent): array
+    {
+        return $this->appeler('POST', '/gestion/taches/'.$cle, ['pause' => $pause, 'agent' => $agent]);
+    }
+
     /**
-     * @param array<string, string>|null $donnees
+     * @param array<string, string|bool>|null $donnees
      *
      * @return array<string, mixed>
      */
@@ -70,8 +88,9 @@ class Portail
             $r = $this->http->request($methode, $base.self::RACINE.$chemin, [
                 'headers' => $this->signature->entetes($methode, $cible, $corps) + ['Accept' => 'application/json', 'Content-Type' => 'application/json', 'User-Agent' => 'AxisHumain-Support/1'],
                 'body' => $corps,
-                'timeout' => 8,
-                'max_duration' => 20,
+                // Vérifier tous les sites prend le temps du plus lent d'entre eux.
+                'timeout' => str_starts_with($chemin, '/gestion') ? 25 : 8,
+                'max_duration' => str_starts_with($chemin, '/gestion') ? 25 : 20,
                 'max_redirects' => 0,
             ]);
             $statut = $r->getStatusCode();

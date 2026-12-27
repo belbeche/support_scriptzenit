@@ -5,7 +5,7 @@
 {% block page %}
 <header class="haut"><div class="cadre">
 <a class="marque" href="{{ path('console') }}"><img src="{{ asset('logo.svg') }}" alt="" width="32" height="32"><span>Support</span></a>
-<nav aria-label="Console">{% for r, n in {console: 'Demandes', console_guides: 'Guides', console_compte: 'Mon compte'} %}<a href="{{ path(r) }}"{{ rubrique|default('') == r ? ' aria-current="page"' }}>{{ n }}</a>{% endfor %}<a href="{{ path('accueil') }}">Voir le site</a>
+<nav aria-label="Console">{% for r, n in {console: 'Demandes', console_plateforme: 'Plateforme', console_guides: 'Guides', console_compte: 'Mon compte'} %}<a href="{{ path(r) }}"{{ rubrique|default('') == r ? ' aria-current="page"' }}>{{ n }}{% if r == 'console_plateforme' and alertes() %} <b class="compte">{{ alertes() }}<span class="cache"> à corriger</span></b>{% endif %}</a>{% endfor %}<a href="{{ path('accueil') }}">Voir le site</a>
 <form method="post" action="{{ path('_logout_main') }}"><input type="hidden" name="_csrf_token" value="{{ csrf_token('logout') }}"><button class="lien">Se déconnecter</button></form></nav>
 </div></header>
 <main id="contenu" class="cadre">

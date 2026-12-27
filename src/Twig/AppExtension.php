@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Twig;
 
+use App\Liaison\Plateforme;
 use App\Repository\DossierRepository;
 use League\CommonMark\GithubFlavoredMarkdownConverter;
 use Twig\Attribute\AsTwigFilter;
@@ -13,7 +14,7 @@ final class AppExtension
 {
     private ?GithubFlavoredMarkdownConverter $convertisseur = null;
 
-    public function __construct(private readonly DossierRepository $dossiers)
+    public function __construct(private readonly DossierRepository $dossiers, private readonly Plateforme $plateforme)
     {
     }
 
@@ -46,6 +47,12 @@ final class AppExtension
         };
 
         return null === $x ? 'à l’instant' : ($s < 0 ? 'il y a ' : 'dans ').$x;
+    }
+
+    #[AsTwigFunction('alertes')]
+    public function alertes(): int
+    {
+        return $this->plateforme->alertes();
     }
 
     /** @return array<string, int> */

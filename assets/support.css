@@ -98,6 +98,11 @@ label{font-weight:600}
 .notes{list-style:none;margin-bottom:1rem}.notes li{background:#FFF1E6;padding:.8rem 1rem;margin-bottom:.6rem;overflow-wrap:anywhere}.autres{list-style:none}.autres li{padding:.4rem 0}.autres small{display:block;color:var(--gris);font-size:1rem}
 .etroit{max-width:44rem}.etroit h1{margin-bottom:1.4rem}.etroit h2{font-size:1.3rem;margin:2rem 0 1rem}
 .groupe{margin-top:2.2rem}.groupe h2{font-size:1.25rem;display:flex;gap:1rem;justify-content:space-between;align-items:baseline;border-bottom:3px solid var(--marine);padding-bottom:.6rem}.groupe h2 a{font-size:1rem;font-weight:400;letter-spacing:0}.groupe ul{list-style:none}.groupe li{padding:.75rem 0;border-bottom:1px solid var(--trait)}.groupe small{color:var(--gris);font-size:1rem;margin-left:.4rem}
+.cache{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.compte{display:inline-block;min-width:1.5rem;padding:0 .4rem;border-radius:99px;background:var(--rouge);color:#fff;font-size:1rem;font-weight:600;line-height:1.5rem;text-align:center}
+.groupe--ko h2{border-color:var(--orange)}.groupe--ok h2{border-color:#12825A}.groupe>p{margin:.9rem 0;max-width:44rem}.groupe .releve{margin-top:1rem;color:var(--gris)}
+.groupe .releves li{display:flex;align-items:baseline;justify-content:space-between;gap:.2rem 1.5rem;flex-wrap:wrap}.releves li>div{flex:1 1 22rem;min-width:0;overflow-wrap:anywhere}.releves b{font-weight:600}.releves p{margin:.15rem 0 0;color:var(--gris);max-width:44rem}.releves .geste{color:var(--marine)}.releves time,.releves li>span{color:var(--gris)}.releves form{margin:0}
+.groupe summary{cursor:pointer;color:var(--lien);padding:.8rem 0}
 .danger{margin-top:3rem;border-top:1px solid var(--trait);padding-top:1rem}.danger summary{cursor:pointer;color:var(--rouge);font-weight:600;padding:.4rem 0}
 @media(max-width:58rem){.accueil .cadre,.dossier,.lecture{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:44rem){.haut nav{width:100%;gap:.2rem 1.2rem}.haut nav .btn{margin-left:auto;min-height:2.6rem;padding-inline:1rem}.ecrire dl div{grid-template-columns:1fr}.ecrire dd a{margin-left:0;padding:.35rem 0}
