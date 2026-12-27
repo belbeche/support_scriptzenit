@@ -1,0 +1,28 @@
+{% extends 'console/_base.html.twig' %}{% set rubrique = 'console_plateforme' %}
+{% block titre %}Plateforme, support{% endblock %}
+{% block contenu %}
+{% set jeton %}<input type="hidden" name="_token" value="{{ csrf_token('plateforme') }}">{% endset %}
+<div class="entete"><h1>La plateforme axishumain.fr</h1>
+<form method="post" action="{{ path('console_plateforme_actualiser') }}" class="releve">{{ jeton }}<span class="{{ erreur or not relie ? 'pasbon' : 'bon' }}">{% if not relie %}Pas encore relié à axishumain.fr{% elseif luLe %}État relevé {{ luLe|depuis }}{% else %}Jamais relevé{% endif %}</span>{% if relie %}<button class="btn btn--clair">Actualiser</button>{% endif %}</form></div>
+{% if erreur %}<p class="avis avis--non" role="status">{{ erreur }}{% if etat %} Ce qui suit date du dernier état reçu.{% endif %}</p>{% endif %}
+{% if not etat %}<p class="vide">{{ relie ? 'L’état s’affichera ici dès qu’axishumain.fr l’aura donné.' : 'L’état s’affichera ici une fois la liaison réglée. La marche à suivre est dans le fichier MISE-EN-LIGNE.md.' }}</p>
+{% else %}
+{% set ko = etat.controles|filter(c => c.etat == 'ko') %}{% set faire = etat.controles|filter(c => c.etat == 'faire') %}{% set bons = etat.controles|filter(c => c.etat == 'ok') %}
+{% macro lignes(l) %}<ul class="releves">{% for c in l %}<li><div><b>{{ c.nom }}</b><p>{{ c.detail }}</p>{% if c.geste %}<p class="geste">{{ c.geste }}</p>{% endif %}</div>{% if c.lien %}<a href="{{ c.lien }}" rel="noopener" target="_blank">Ouvrir dans l’administration</a>{% endif %}</li>{% endfor %}</ul>{% endmacro %}
+<section class="groupe groupe--{{ ko ? 'ko' : 'ok' }}"><h2>{{ ko ? 'À corriger (' ~ ko|length ~ ')' : 'Rien à corriger' }}</h2>{% if ko %}{{ _self.lignes(ko) }}{% else %}<p>Les {{ bons|length }} contrôles mesurés sont bons.</p>{% endif %}</section>
+{% if etat.attente|filter(a => a.nombre > 0) %}<section class="groupe"><h2>Ce qui attend</h2><ul class="releves">{% for a in etat.attente|filter(a => a.nombre > 0) %}<li><div><b>{{ a.nom }}</b><p>{{ a.nombre }}</p></div>{% if a.lien %}<a href="{{ a.lien }}" rel="noopener" target="_blank">Ouvrir dans l’administration</a>{% elseif a.geste == 'courriels' %}<form method="post" action="{{ path('console_plateforme_geste', {geste: 'courriels'}) }}">{{ jeton }}<button class="btn btn--clair">Renvoyer maintenant</button></form>{% endif %}</li>{% endfor %}</ul></section>{% endif %}
+<section class="groupe"><h2>Les sites en service</h2>
+{% if etat.sites %}<ul class="releves">{% for s in etat.sites %}<li><div><b class="{{ s.ok ? 'bon' : 'pasbon' }}">{{ s.nom }}</b>{% if s.motif %}<p>{{ s.motif }}{% if not s.ok and s.depuis %} Depuis le {{ s.depuis|date('d/m à H:i', 'Europe/Paris') }}.{% endif %}</p>{% endif %}</div><span>{{ s.ok ? s.ms ~ ' ms' }}{% if s.adresse %} <a href="{{ s.adresse }}" rel="noopener" target="_blank" aria-label="Voir le site {{ s.nom }}">Voir</a>{% endif %}</span></li>{% endfor %}</ul>{% endif %}
+<form method="post" action="{{ path('console_plateforme_geste', {geste: 'sites'}) }}" class="releve">{{ jeton }}<button class="btn btn--clair">Vérifier les sites</button><span>{{ etat.sitesLe ? 'Dernière vérification ' ~ etat.sitesLe|depuis ~ '.' : 'Aucune vérification pour l’instant.' }}</span></form></section>
+<section class="groupe"><h2>La vitesse, sur 24 heures</h2>
+<p>{% if etat.vitesse.pages %}{{ etat.vitesse.pages|number_format(0, ',', ' ') }} pages servies. La moitié part en moins de {{ etat.vitesse.median }} ms, 95 % en moins de {{ etat.vitesse.lent }} ms. {{ etat.vitesse.erreurs ? etat.vitesse.erreurs ~ ' en erreur.' : 'Aucune erreur.' }}{% else %}Aucune visite mesurée.{% endif %}</p>
+<form method="post" action="{{ path('console_plateforme_geste', {geste: 'pages'}) }}" class="releve">{{ jeton }}<button class="btn btn--clair">Refaire les pages publiques</button><span>Utile quand un visiteur voit une ancienne version.</span></form></section>
+<section class="groupe"><h2>Les derniers incidents</h2>{% if etat.incidents %}<ul class="releves">{% for i in etat.incidents %}<li><div><b class="{{ i.ok ? 'bon' : 'pasbon' }}">{{ i.quoi }}{{ i.ok ? ', rétabli' }}</b><p>{{ i.fait }}</p></div><time datetime="{{ i.le|date('c') }}">{{ i.le|date('d/m à H:i', 'Europe/Paris') }}</time></li>{% endfor %}</ul>{% else %}<p>Aucun incident enregistré.</p>{% endif %}</section>
+<section class="groupe"><h2>Les tâches automatiques</h2>
+{% macro taches(l, jeton) %}<ul class="releves">{% for a in l %}<li><div><b class="{{ a.pause or not a.le ? '' : (a.ok ? 'bon' : 'pasbon') }}">{{ a.nom }}{{ a.pause ? ', en pause' : (a.ok ? '' : ', en échec') }}</b><p>{{ a.role }}</p></div><span>{{ a.le ? a.le|depuis : 'Jamais passée' }}</span>{% if a.pausable %}<form method="post" action="{{ path('console_plateforme_tache', {cle: a.cle}) }}">{{ jeton }}<button class="lien" name="vers" value="{{ a.pause ? 'marche' : 'pause' }}">{{ a.pause ? 'Relancer' : 'Mettre en pause' }}<span class="cache"> : {{ a.nom }}</span></button></form>{% endif %}</li>{% endfor %}</ul>{% endmacro %}
+{% set vues = etat.agents|filter(a => a.pausable or a.pause or not a.ok) %}{{ _self.taches(vues, jeton) }}
+<details><summary>Voir les {{ etat.agents|length - vues|length }} autres tâches, qui se règlent dans l’administration</summary>{{ _self.taches(etat.agents|filter(a => not (a.pausable or a.pause or not a.ok)), jeton) }}</details></section>
+{% if faire %}<section class="groupe"><h2>Réglages à terminer</h2>{{ _self.lignes(faire) }}</section>{% endif %}
+<section class="groupe"><details><summary>Voir les {{ bons|length }} contrôles bons</summary>{{ _self.lignes(bons) }}</details></section>
+{% endif %}
+{% endblock %}

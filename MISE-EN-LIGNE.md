@@ -47,6 +47,8 @@ php bin/console app:liaison:synchroniser --complet
 
 Si la console dit « axishumain.fr a répondu 403 » : le pare-feu (Cloudflare ou l'hébergeur) bloque les appels entre les deux sites. Autoriser l'adresse `/api/support/v1/`, qui a sa propre signature.
 
+La page « Plateforme » demande la version d'axishumain.fr qui a `/api/support/v1/gestion`. Avant cela, elle l'explique et le reste de la console marche.
+
 ## Revenir en arrière
 
 Videz `SUPPORT_SECRET` sur axishumain.fr : la liaison s'éteint aussitôt. Les demandes et les réponses déjà faites restent sur axishumain.fr.

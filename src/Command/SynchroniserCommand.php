@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Command;
 
+use App\Liaison\Plateforme;
 use App\Liaison\Synchro;
 use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Attribute\Option;
@@ -13,7 +14,7 @@ use Symfony\Component\Console\Style\SymfonyStyle;
 #[AsCommand('app:liaison:synchroniser', 'Envoie les réponses en attente, puis relève les demandes d’axishumain.fr')]
 final class SynchroniserCommand
 {
-    public function __construct(private readonly Synchro $synchro)
+    public function __construct(private readonly Synchro $synchro, private readonly Plateforme $plateforme)
     {
     }
 
@@ -25,6 +26,7 @@ final class SynchroniserCommand
 
             return Command::FAILURE;
         }
+        $this->plateforme->rafraichirSiBesoin();
         $io->success('Le support est à jour.');
 
         return Command::SUCCESS;
