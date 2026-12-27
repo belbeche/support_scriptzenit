@@ -40,6 +40,19 @@ final class PagesTest extends Socle
         self::assertResponseStatusCodeSame(404);
     }
 
+    /** 4 h pour une panne ou un domaine, 1 jour ouvré pour une question, 48 h pour un devis : la même règle partout. */
+    public function testLesDelaisAnnonces(): void
+    {
+        $this->commande('app:guides:installer');
+        $x = $this->client->request('GET', '/');
+        self::assertSame(['4 heures', '4 heures', '1 jour ouvré', '1 jour ouvré', '1 jour ouvré', '1 jour ouvré'], $x->filter('.tableau li span')->each(static fn ($n) => str_replace("\u{a0}", ' ', trim($n->text()))));
+        self::assertCount(2, $x->filter('.tableau li.vite'));
+        self::assertMatchesRegularExpression('/devis chiffré arrive sous 48.heures/u', $x->filter('.tableau p')->text());
+        foreach ($this->em()->getRepository(\App\Entity\Guide::class)->findAll() as $g) {
+            self::assertStringNotContainsString('48', $g->contenu.$g->resume, $g->slug);
+        }
+    }
+
     public function testLaRechercheTrouveAvecLesMotsDuClient(): void
     {
         $this->commande('app:guides:installer');
