@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<url><loc>{{ url('accueil') }}</loc></url>
+{% for g in guides %}<url><loc>{{ url('guide', {slug: g.slug}) }}</loc><lastmod>{{ g.majLe|date('Y-m-d') }}</lastmod></url>
+{% endfor %}</urlset>

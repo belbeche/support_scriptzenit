@@ -1,0 +1,3 @@
+{% extends 'base.html.twig' %}
+{% block titre %}Un souci de notre côté, support AxisHumain{% endblock %}
+{% block page %}<main id="contenu" class="cadre recherche"><h1>{{ status_code == 403 ? 'Cette page est réservée à l’équipe' : 'Un souci de notre côté' }}</h1><p class="chapo">{{ status_code == 403 ? 'Revenez en arrière, ou connectez-vous avec votre compte d’agent.' : 'La page n’a pas pu s’afficher. Réessayez dans une minute. Si c’est urgent, écrivez-nous depuis axishumain.fr.' }}</p><p><a class="btn" href="/">Retour à l’accueil</a></p></main>{% endblock %}

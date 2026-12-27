@@ -1,0 +1,5 @@
+{% use 'form_div_layout.html.twig' %}
+{% block form_row %}<div class="champ{{ errors|length ? ' champ--non' }}">{{ form_label(form) }}{{ form_errors(form) }}{{ form_widget(form, help is not empty ? {attr: {'aria-describedby': id ~ '_help'}} : {}) }}{{ form_help(form) }}</div>{% endblock %}
+{% block checkbox_row %}<div class="champ champ--case">{{ form_widget(form) }}{{ form_label(form) }}{{ form_errors(form) }}</div>{% endblock %}
+{% block form_errors %}{% for e in errors %}<p class="erreur" role="alert">{{ e.message }}</p>{% endfor %}{% endblock %}
+{% block repeated_row %}{{ form_errors(form) }}{{ block('form_rows') }}{% endblock %}

@@ -1,21 +1,20 @@
-# see https://symfony.com/doc/current/reference/configuration/framework.html
 framework:
-    secret: "%env(APP_SECRET)%"
-    csrf_protection: true
-    http_method_override: false
-
-    # Enables session support. Note that the session will ONLY be started if you read or write from it.
-    # Remove or comment this section to explicitly disable session support.
+    secret: '%env(APP_SECRET)%'
+    default_locale: fr
+    # Cloudflare puis le proxy de l'hébergeur : sans ceci, l'application se croit en http.
+    trusted_proxies: '127.0.0.1,REMOTE_ADDR,10.0.0.0/8,172.16.0.0/12,192.168.0.0/16'
+    trusted_headers: ['x-forwarded-for', 'x-forwarded-proto', 'x-forwarded-port']
+    form: { csrf_protection: { enabled: true } }
     session:
-        handler_id: null
+        name: support
         cookie_secure: auto
+        cookie_httponly: true
         cookie_samesite: lax
-        storage_factory_id: session.storage.factory.native
+        gc_maxlifetime: 28800
 
-    #esi: true
-    #fragments: true
-    php_errors:
-        log: true
+when@prod:
+    framework:
+        trusted_hosts: ['%env(HOTE_AUTORISE)%']
 
 when@test:
     framework:

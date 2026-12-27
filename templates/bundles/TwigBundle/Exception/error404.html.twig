@@ -1,0 +1,4 @@
+{% extends 'public/_base.html.twig' %}
+{% block titre %}Page introuvable, support AxisHumain{% endblock %}
+{% block meta %}<meta name="robots" content="noindex">{% endblock %}
+{% block contenu %}<div class="cadre recherche"><h1>Cette page n’existe pas</h1><p class="chapo">Le guide a peut-être changé d’adresse. Cherchez-le par son sujet.</p>{{ include('public/_chercher.html.twig') }}</div>{{ include('public/_ecrire.html.twig') }}{% endblock %}

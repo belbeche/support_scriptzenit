@@ -1,6 +1,51 @@
-Project blog.scriptzenit.fr:
+# Support AxisHumain
 
-Ce projet Symfony 5.4.9 serra présenter une fois en version bêta.
+Le site d'aide d'[axishumain.fr](https://axishumain.fr), en deux parties :
 
+- **le public** : des guides, une recherche, les délais de réponse et la bonne porte pour écrire ;
+- **la console** (`/console`) : l'équipe lit les demandes faites sur axishumain.fr et y répond.
 
+Symfony 7.4, PHP 8.2 ou plus, MySQL ou MariaDB. Pas de Node, rien à compiler.
 
+## Lancer en local
+
+```bash
+composer install
+php bin/console doctrine:database:create --if-not-exists
+php bin/console doctrine:migrations:migrate
+php bin/console app:guides:installer
+php bin/console app:agent vous@exemple.fr "Votre prénom"
+php -S 127.0.0.1:8012 -t public
+```
+
+Le mot de passe s'affiche une seule fois. Changez-le dans « Mon compte ».
+
+## La liaison avec axishumain.fr
+
+axishumain.fr garde l'original de chaque demande. Le support en tient une copie de travail.
+
+1. Une demande bouge sur axishumain.fr : il note le numéro de l'événement et fait signe (`POST /liaison/signe`).
+2. Le support vient lire ce qui a changé depuis son dernier numéro.
+3. L'agent répond : la réponse est d'abord enregistrée ici, puis envoyée avec une clé unique. Si axishumain.fr est en panne, elle repart plus tard, sans jamais arriver en double.
+4. Une tâche planifiée rattrape les signes perdus, et relit tout une fois par jour. Une demande effacée là-bas est effacée ici.
+
+Chaque appel est signé, daté et ne sert qu'une fois. Ni téléphone, ni adresse, ni montant ne passent.
+
+| Commande | Rôle |
+|---|---|
+| `app:liaison:synchroniser` | envoie ce qui attend, puis relève les nouveautés |
+| `app:liaison:synchroniser --complet` | relit toutes les demandes |
+| `app:agent courriel "Nom"` | crée un agent, ou change son mot de passe |
+| `app:agent courriel --retirer` | retire un agent |
+| `app:guides:installer` | ajoute les guides de départ manquants, sans réécrire les autres |
+
+`src/Liaison/Signature.php` est le jumeau de `src/Support/Signature.php` dans portfolio_wee : on change les deux ensemble.
+
+## Tests
+
+```bash
+php bin/console doctrine:database:create --env=test --if-not-exists
+php bin/phpunit
+```
+
+Mise en ligne : [MISE-EN-LIGNE.md](MISE-EN-LIGNE.md). Ce qui n'allait pas avant : [AUDIT.md](AUDIT.md).

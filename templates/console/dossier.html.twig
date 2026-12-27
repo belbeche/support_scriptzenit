@@ -1,0 +1,27 @@
+{% extends 'console/_base.html.twig' %}{% set rubrique = 'console' %}
+{% block titre %}{{ d.clientNom }}, {{ d.objet }}{% endblock %}
+{% block contenu %}
+{% set jeton %}<input type="hidden" name="_token" value="{{ csrf_token('dossier') }}">{% endset %}
+<p class="fil"><a href="{{ path('console', {etat: d.etat}) }}">{{ constant('App\\Entity\\Dossier::ETATS')[d.etat] }}</a></p>
+<div class="dossier">
+<section class="fildisc" aria-labelledby="t-objet">
+<h1 id="t-objet">{{ d.objet }}</h1>
+<ol class="messages">{% for m in d.messages %}<li class="{{ m.auteur }}"><p class="signe"><b>{{ m.nom }}</b>{% if m.le %} <time datetime="{{ m.le|date('c') }}">{{ m.le|date('d/m/Y à H:i') }}</time>{% endif %}</p><div>{{ m.contenu|nl2br }}</div></li>{% endfor %}
+{% for e in d.envois %}<li class="support attend"><p class="signe"><b>{{ e.agent }}</b> <em>{{ e.bloque ? 'refusé' : 'pas encore parti' }}</em></p><div>{{ e.type == 'reponse' ? e.contenu|nl2br : (e.contenu == 'resolu' ? 'Terminer la demande' : 'Rouvrir la demande') }}</div>
+{% if e.erreur %}<p class="erreur">{{ e.erreur }}</p>{% endif %}<form method="post" action="{{ path('console_envoi', {id: e.id}) }}">{{ jeton }}<button class="btn btn--clair" name="action" value="relancer">Réessayer</button> <button class="lien" name="action" value="abandonner">Abandonner cet envoi</button></form></li>{% endfor %}</ol>
+<form id="fin" class="repondre" method="post" action="{{ path('console_repondre', {id: d.id}) }}">{{ jeton }}
+<label for="reponse">Votre réponse à {{ d.clientNom }}</label>
+{% if erreur %}<p class="erreur" role="alert">{{ erreur }}</p>{% endif %}
+<textarea id="reponse" name="contenu" rows="8" maxlength="10000" required data-brouillon="{{ d.id }}">{{ texte }}</textarea>
+<p class="aide">{{ d.clientCourriel ? 'Elle s’affiche dans son espace et part à ' ~ d.clientCourriel ~ '.' : 'Elle s’affiche dans son espace. Nous n’avons pas son e-mail.' }}</p>
+<div class="boutons"><button class="btn">Envoyer</button><button class="btn btn--clair" name="terminer">Envoyer et terminer</button></div></form>
+</section>
+<aside>
+<section><h2>Le client</h2><p><b>{{ d.clientNom }}</b>{% if d.clientCourriel %}<br>{{ d.clientCourriel }}{% endif %}</p>
+<dl>{% if d.projet %}<dt>{{ d.source == 'aide' ? 'Son site' : 'Son projet' }}</dt><dd>{{ d.projet }}</dd>{% endif %}<dt>Demande faite</dt><dd>{{ d.creeLe|date('d/m/Y à H:i') }}</dd>{% if d.echeance %}<dt>Réponse promise avant</dt><dd{{ d.enRetard ? ' class="pasbon"' }}>{{ d.echeance|date('d/m/Y à H:i') }}</dd>{% endif %}<dt>Priorité</dt><dd>{{ d.priorite|capitalize }}</dd></dl>
+<form method="post" action="{{ path('console_etat', {id: d.id}) }}">{{ jeton }}{% if d.etat == 'resolu' %}<button class="btn btn--clair" name="etat" value="ouvert">Rouvrir la demande</button>{% else %}<button class="btn btn--clair" name="etat" value="resolu">Terminer sans répondre</button>{% endif %}</form></section>
+<section id="notes"><h2>Notes de l’équipe</h2>{% if d.notes|length %}<ul class="notes">{% for x in d.notes %}<li><p class="signe"><b>{{ x.agent }}</b> <time>{{ x.le|date('d/m/Y à H:i') }}</time></p>{{ x.contenu|nl2br }}</li>{% endfor %}</ul>{% endif %}
+<form method="post" action="{{ path('console_note', {id: d.id}) }}">{{ jeton }}<label for="note">Ajouter une note</label><textarea id="note" name="note" rows="3" maxlength="10000" required></textarea><p class="aide">Le client ne la voit jamais.</p><button class="btn btn--clair">Garder la note</button></form></section>
+{% if autres %}<section><h2>Ses autres demandes</h2><ul class="autres">{% for a in autres %}<li><a href="{{ path('console_dossier', {id: a.id}) }}">{{ a.objet }}</a> <small>{{ constant('App\\Entity\\Dossier::ETATS')[a.etat] }}, {{ a.dernierLe|depuis }}</small></li>{% endfor %}</ul></section>{% endif %}
+</aside></div>
+{% endblock %}

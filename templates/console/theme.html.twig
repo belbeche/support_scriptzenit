@@ -1,0 +1,5 @@
+{% extends 'console/_base.html.twig' %}{% set rubrique = 'console_guides' %}
+{% block titre %}{{ t.id ? t.titre : 'Nouveau thème' }}{% endblock %}
+{% block contenu %}<p class="fil"><a href="{{ path('console_guides') }}">Guides</a></p><div class="etroit"><h1>{{ t.id ? 'Modifier le thème' : 'Ajouter un thème' }}</h1>
+{{ form_start(form) }}{{ form_widget(form) }}<button class="btn">Enregistrer</button>{{ form_end(form) }}
+{% if t.id and t.guides|length == 0 %}<form method="post" action="{{ path('console_theme_supprimer', {id: t.id}) }}"><input type="hidden" name="_token" value="{{ csrf_token('supprimer') }}"><button class="lien">Supprimer ce thème vide</button></form>{% endif %}</div>{% endblock %}

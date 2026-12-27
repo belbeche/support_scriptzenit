@@ -1,0 +1,18 @@
+{% extends 'public/_base.html.twig' %}
+{% block titre %}Support AxisHumain : de l’aide pour votre site{% endblock %}
+{% block contenu %}
+<section class="accueil"><div class="cadre">
+<div class="question">
+<h1>Qu’est-ce qui coince sur votre site ?</h1>
+<p>Trouvez quoi faire tout de suite, ou voyez en combien de temps nous vous répondons.</p>
+{{ include('public/_chercher.html.twig') }}
+</div>
+<div class="tableau">
+<h2>Votre sujet, notre délai de réponse</h2>
+<ul>{% for s in sujets %}<li class="{{ s.delai < 24 ? 'vite' }}">{% if s.guide %}<a href="{{ path('guide', {slug: s.guide}) }}">{% else %}<a href="#ecrire">{% endif %}<b>{{ s.nom }}</b><span>{{ s.delai }} heures</span><i aria-hidden="true"></i></a></li>{% endfor %}</ul>
+<p>Ce sont les délais affichés dans votre espace, à partir de l’envoi de la demande.</p>
+</div>
+</div></section>
+{% if themes %}<section class="cadre guides" id="guides" aria-labelledby="t-guides"><h2 id="t-guides">Faire soi-même, pas à pas</h2><div class="themes">{{ include('public/_themes.html.twig') }}</div></section>{% endif %}
+{{ include('public/_ecrire.html.twig') }}
+{% endblock %}

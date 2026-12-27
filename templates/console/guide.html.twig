@@ -1,0 +1,5 @@
+{% extends 'console/_base.html.twig' %}{% set rubrique = 'console_guides' %}
+{% block titre %}{{ g.id ? g.titre : 'Nouveau guide' }}{% endblock %}
+{% block contenu %}<p class="fil"><a href="{{ path('console_guides') }}">Guides</a></p><div class="etroit"><h1>{{ g.id ? 'Modifier le guide' : 'Écrire un guide' }}</h1>
+{{ form_start(form) }}{{ form_widget(form) }}<div class="boutons"><button class="btn">Enregistrer</button>{% if g.id %}<a class="btn btn--clair" href="{{ path('guide', {slug: g.slug}) }}">Voir la page</a>{% endif %}</div>{{ form_end(form) }}
+{% if g.id %}<details class="danger"><summary>Supprimer ce guide</summary><p>La page disparaît du site et ne se récupère pas. Pour la cacher seulement, décochez « Visible sur le site ».</p><form method="post" action="{{ path('console_guide_supprimer', {id: g.id}) }}"><input type="hidden" name="_token" value="{{ csrf_token('supprimer') }}"><button class="btn btn--danger">Supprimer définitivement</button></form></details>{% endif %}</div>{% endblock %}

@@ -1,0 +1,4 @@
+{% extends 'console/_base.html.twig' %}{% set rubrique = 'console_compte' %}
+{% block titre %}Mon compte{% endblock %}
+{% block contenu %}<div class="etroit"><h1>Mon compte</h1><p class="chapo">Les clients voient vos réponses signées « {{ app.user.nom }} ».</p>
+<h2>Changer de mot de passe</h2>{{ form_start(form) }}{{ form_widget(form) }}<button class="btn">Changer le mot de passe</button>{{ form_end(form) }}</div>{% endblock %}

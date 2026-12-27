@@ -1,0 +1,24 @@
+{% extends 'console/_base.html.twig' %}{% set rubrique = 'console' %}
+{% block titre %}{{ q ? 'Recherche' : constant('App\\Entity\\Dossier::ETATS')[etat] }}, demandes{% endblock %}
+{% block contenu %}
+{% set n = comptes() %}
+<div class="entete"><h1>Demandes</h1>
+<form method="post" action="{{ path('console_relever') }}" class="releve"><input type="hidden" name="_token" value="{{ csrf_token('relever') }}">
+<span class="{{ suivi.aJour ? 'bon' : 'pasbon' }}">{% if not relie %}Pas encore relié à axishumain.fr{% elseif suivi.luLe %}Lu {{ suivi.luLe|depuis }}{% else %}Jamais lu{% endif %}</span>{% if relie %}<button class="btn btn--clair">Relever maintenant</button>{% endif %}</form></div>
+{% if relie and suivi.erreur %}<p class="avis avis--non" role="status">{{ suivi.erreur }} Dernier essai {{ suivi.erreurLe|depuis }}. Cette liste date de la dernière lecture réussie.</p>{% endif %}
+{% if coinces %}<p class="avis avis--non" role="status">{{ coinces }} envoi{{ coinces > 1 ? 's' }} refusé{{ coinces > 1 ? 's' }} par axishumain.fr. Ouvrez les demandes marquées « pas parti ».</p>{% elseif enAttente %}<p class="avis" role="status">{{ enAttente }} envoi{{ enAttente > 1 ? 's' }} en attente. {{ enAttente > 1 ? 'Ils partiront' : 'Il partira' }} tout seul{{ enAttente > 1 ? 's' }} dès qu’axishumain.fr répondra.</p>{% endif %}
+<div class="outils">
+<nav class="onglets" aria-label="État des demandes">{% for k, nom in constant('App\\Entity\\Dossier::ETATS') %}<a href="{{ path('console', {etat: k, source: source}) }}"{{ not q and etat == k ? ' aria-current="page"' }}>{{ nom }} <b>{{ n[k] }}</b></a>{% endfor %}</nav>
+<form action="{{ path('console') }}" role="search" class="filtre"><input type="hidden" name="etat" value="{{ etat }}">
+<select name="source" aria-label="Genre de demande"><option value="">Toutes les demandes</option>{% for k, nom in constant('App\\Entity\\Dossier::SOURCES') %}<option value="{{ k }}"{{ source == k ? ' selected' }}>{{ nom }}</option>{% endfor %}</select>
+<input type="search" name="q" value="{{ q }}" placeholder="Nom, e-mail, mot du message" aria-label="Chercher une demande"><button class="btn btn--clair">Filtrer</button></form>
+</div>
+<div id="boite" data-suivre>
+{% if dossiers|length %}<ul class="boite">{% for d in dossiers %}<li class="{{ d.urgent ? 'presse' }}"><a href="{{ path('console_dossier', {id: d.id}) }}">
+<span class="qui"><b>{{ d.clientNom }}</b><small>{{ constant('App\\Entity\\Dossier::SOURCES')[d.source] }}</small></span>
+<span class="quoi"><b>{{ d.objet }}</b><small>{{ (d.messages|last).contenu|default('')|slice(0, 140) }}</small></span>
+<span class="quand">{% if d.envois|length %}<em>pas parti</em>{% elseif d.enRetard %}<em>en retard</em>{% elseif d.etat == 'a_traiter' and d.echeance and not d.dejaRepondu %}<em class="doux">{{ d.echeance|depuis }}</em>{% elseif q %}<em class="doux">{{ constant('App\\Entity\\Dossier::ETATS')[d.etat] }}</em>{% endif %}<small>{{ d.dernierLe|depuis }}</small></span></a></li>{% endfor %}</ul>
+{% if pages > 1 %}<nav class="pages" aria-label="Pages">{% if page > 1 %}<a href="{{ path('console', app.request.query.all|merge({page: page - 1})) }}">Page précédente</a>{% endif %}<span>Page {{ page }} sur {{ pages }}</span>{% if page < pages %}<a href="{{ path('console', app.request.query.all|merge({page: page + 1})) }}">Page suivante</a>{% endif %}</nav>{% endif %}
+{% else %}<p class="vide">{% if q %}Rien ne correspond à « {{ q }} ». La recherche porte sur les noms, les e-mails et les messages.{% elseif not relie %}Les demandes apparaîtront ici une fois la liaison réglée. La marche à suivre est dans le fichier MISE-EN-LIGNE.md.{% elseif etat == 'a_traiter' %}Personne n’attend de réponse.{% elseif etat == 'attente_client' %}Aucune demande n’attend la réponse d’un client.{% else %}Aucune demande terminée.{% endif %}</p>{% endif %}
+</div>
+{% endblock %}

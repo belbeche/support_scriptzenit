@@ -1,0 +1,10 @@
+{% extends 'base.html.twig' %}
+{% block titre %}Connexion, support AxisHumain{% endblock %}
+{% block meta %}<meta name="robots" content="noindex">{% endblock %}
+{% block page %}<main id="contenu" class="porte"><img src="{{ asset('logo.svg') }}" alt="" width="56" height="56"><h1>L’espace de l’équipe</h1>
+{% if erreur %}<p class="erreur" role="alert">{{ erreur.messageKey|trans(erreur.messageData, 'security') }}</p>{% endif %}
+<form method="post"><input type="hidden" name="_csrf_token" value="{{ csrf_token('authenticate') }}">
+<div class="champ"><label for="courriel">Adresse e-mail</label><input id="courriel" type="email" name="courriel" value="{{ dernier }}" autocomplete="username" required autofocus></div>
+<div class="champ"><label for="mdp">Mot de passe</label><input id="mdp" type="password" name="mot_de_passe" autocomplete="current-password" required></div>
+<button class="btn">Se connecter</button></form>
+<p>Vous êtes client ? <a href="{{ axis }}/connexion">Votre espace est sur axishumain.fr</a>.</p></main>{% endblock %}

@@ -1,0 +1,12 @@
+{% extends 'public/_base.html.twig' %}
+{% block titre %}{{ q ? 'Recherche : ' ~ q : 'Recherche' }}, support AxisHumain{% endblock %}
+{% block meta %}<meta name="robots" content="noindex">{% endblock %}
+{% block contenu %}
+<div class="cadre recherche">
+<h1>{% if not q %}Chercher dans les guides{% elseif resultats %}{{ resultats|length > 1 ? resultats|length ~ ' guides' : 'Un guide' }} pour « {{ q }} »{% else %}Aucun guide pour « {{ q }} »{% endif %}</h1>
+{{ include('public/_chercher.html.twig') }}
+{% if resultats %}<ol class="resultats">{% for g in resultats %}<li><a href="{{ path('guide', {slug: g.slug}) }}">{{ g.titre }}</a><p>{{ g.resume }}</p></li>{% endfor %}</ol>
+{% elseif q %}<p class="chapo">Essayez un seul mot, plus court. Sinon, écrivez-nous : c’est peut-être un guide qui manque.</p><div class="themes">{{ include('public/_themes.html.twig') }}</div>{% endif %}
+</div>
+{{ include('public/_ecrire.html.twig') }}
+{% endblock %}

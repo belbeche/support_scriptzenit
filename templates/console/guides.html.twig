@@ -1,0 +1,6 @@
+{% extends 'console/_base.html.twig' %}{% set rubrique = 'console_guides' %}
+{% block titre %}Guides{% endblock %}
+{% block contenu %}<div class="entete"><h1>Guides</h1><div class="boutons"><a class="btn" href="{{ path('console_guide_nouveau') }}">Écrire un guide</a><a class="btn btn--clair" href="{{ path('console_theme_nouveau') }}">Ajouter un thème</a></div></div>
+{% for t in themes %}<section class="groupe"><h2>{{ t.titre }} <a href="{{ path('console_theme', {id: t.id}) }}">Modifier le thème</a></h2>
+{% if t.guides|length %}<ul>{% for g in t.guides %}<li><a href="{{ path('console_guide', {id: g.id}) }}">{{ g.titre }}</a>{% if not g.publie %} <em>brouillon</em>{% endif %} <small>modifié {{ g.majLe|depuis }}</small></li>{% endfor %}</ul>{% else %}<p class="aide">Aucun guide. Ce thème n’apparaît pas sur le site.</p>{% endif %}</section>
+{% else %}<p class="vide">Aucun thème. Lancez « php bin/console app:guides:installer » pour poser les guides de départ, ou ajoutez un thème.</p>{% endfor %}{% endblock %}

@@ -1,0 +1,2 @@
+{% for t in themes %}<section aria-labelledby="t-{{ t.slug }}"><h3 id="t-{{ t.slug }}">{{ t.titre }}</h3>
+<ul>{% for g in t.publies %}<li><a href="{{ path('guide', {slug: g.slug}) }}">{{ g.titre }}</a></li>{% endfor %}</ul></section>{% endfor %}
