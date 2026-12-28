@@ -1,0 +1,12 @@
+{% extends 'public/_base.html.twig' %}
+{% block titre %}{{ t.titre }} : l’aide, support AxisHumain{% endblock %}
+{% block resume %}{{ t.resume ?: 'Les guides du support AxisHumain : ' ~ t.titre }}{% endblock %}
+{% block contenu %}
+<div class="cadre rubrique">
+<p class="fil"><a href="{{ path('accueil') }}">Accueil du support</a></p>
+<header>{{ include('public/_icone.html.twig', {slug: t.slug}, with_context = false) }}<div><h1>{{ t.titre }}</h1>{% if t.resume %}<p class="chapo">{{ t.resume }}</p>{% endif %}</div>
+{% if t.lien %}<a class="btn btn--clair" href="{{ t.lien }}">Ouvrir l’outil</a>{% endif %}</header>
+<ul class="resultats">{% for g in t.publies %}<li><a href="{{ path('guide', {slug: g.slug}) }}">{{ g.titre }}</a><p>{{ g.resume }}</p></li>{% endfor %}</ul>
+</div>
+{{ include('public/_ecrire.html.twig') }}
+{% endblock %}

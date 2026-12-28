@@ -28,6 +28,24 @@ class Theme
     #[ORM\Column]
     public int $rang = 0;
 
+    /** Une phrase sous le titre, sur l'accueil et en tête de la rubrique. */
+    #[ORM\Column(length: 255, options: ['default' => ''])]
+    #[Assert\Length(max: 255)]
+    public string $resume = '';
+
+    /** Vrai : un outil d'axishumain.fr. Faux : une rubrique générale (compte, pannes, demandes). */
+    #[ORM\Column(options: ['default' => false])]
+    public bool $produit = false;
+
+    /** L'adresse de l'outil. */
+    #[ORM\Column(length: 255, nullable: true)]
+    #[Assert\Length(max: 255), Assert\Url(protocols: ['https'], message: 'Une adresse complète, avec https://', requireTld: true)]
+    public ?string $lien = null;
+
+    /** Ce que l'import a posé la dernière fois. Différent d'empreinte() : la rubrique a été reprise dans la console. */
+    #[ORM\Column(length: 40, nullable: true)]
+    public ?string $importe = null;
+
     /** @var Collection<int, Guide> */
     #[ORM\OneToMany(mappedBy: 'theme', targetEntity: Guide::class)]
     #[ORM\OrderBy(['rang' => 'ASC', 'titre' => 'ASC'])]
@@ -41,6 +59,11 @@ class Theme
     public function getId(): ?int
     {
         return $this->id;
+    }
+
+    public function empreinte(): string
+    {
+        return sha1(implode("\n", [$this->titre, $this->resume, (string) $this->lien, (int) $this->produit, $this->rang]));
     }
 
     /** @return Collection<int, Guide> */

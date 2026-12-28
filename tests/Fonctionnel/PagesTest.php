@@ -7,6 +7,7 @@ namespace App\Tests\Fonctionnel;
 use App\Entity\Dossier;
 use App\Entity\Guide;
 use App\Entity\Note;
+use App\Entity\Theme;
 use Symfony\Bundle\FrameworkBundle\Console\Application;
 use Symfony\Component\Console\Tester\CommandTester;
 
@@ -23,11 +24,12 @@ final class PagesTest extends Socle
 
     public function testLesPagesPubliquesEtLeursLiens(): void
     {
-        $this->commande('app:guides:installer');
+        $this->commande('app:aide:importer');
         $page = $this->client->request('GET', '/');
         self::assertResponseIsSuccessful();
-        self::assertSelectorCount(6, '.tableau li');
-        self::assertSelectorCount(0, '.tableau a[href="#ecrire"]', 'chaque sujet mène à un guide');
+        self::assertSelectorCount(9, '.outils-liste li');
+        self::assertSelectorCount(4, '.raccourcis li', 'chaque raccourci mène à un guide en ligne');
+        self::assertSelectorCount(3, '.general section');
         $liens = array_unique($page->filter('main a[href^="/"]')->extract(['href']));
         self::assertGreaterThan(9, \count($liens));
         foreach ([...$liens, '/confidentialite', '/recherche', '/robots.txt', '/sitemap.xml'] as $l) {
@@ -43,19 +45,63 @@ final class PagesTest extends Socle
     /** 4 h pour une panne ou un domaine, 1 jour ouvré pour une question, 48 h pour un devis : la même règle partout. */
     public function testLesDelaisAnnonces(): void
     {
-        $this->commande('app:guides:installer');
+        $this->commande('app:aide:importer');
         $x = $this->client->request('GET', '/');
-        self::assertSame(['4 heures', '4 heures', '1 jour ouvré', '1 jour ouvré', '1 jour ouvré', '1 jour ouvré'], $x->filter('.tableau li span')->each(static fn ($n) => str_replace("\u{a0}", ' ', trim($n->text()))));
-        self::assertCount(2, $x->filter('.tableau li.vite'));
-        self::assertMatchesRegularExpression('/devis chiffré arrive sous 48.heures/u', $x->filter('.tableau p')->text());
+        self::assertSame(['4 heures', '1 jour ouvré', '48 heures'], $x->filter('.delais dd')->each(static fn ($n) => str_replace("\u{a0}", ' ', trim($n->text()))));
+        self::assertCount(1, $x->filter('.delais .vite'));
         foreach ($this->em()->getRepository(\App\Entity\Guide::class)->findAll() as $g) {
             self::assertStringNotContainsString('48', $g->contenu.$g->resume, $g->slug);
         }
     }
 
+    /** Chaque rubrique s'ouvre, tous ses guides aussi, et aucun lien interne ne mène dans le vide. */
+    public function testChaqueRubriqueEtChaqueGuideSOuvrent(): void
+    {
+        $this->commande('app:aide:importer');
+        $vus = [];
+        foreach ($this->em()->getRepository(Theme::class)->findAll() as $t) {
+            $page = $this->client->request('GET', '/aide/'.$t->slug);
+            self::assertResponseIsSuccessful($t->slug);
+            self::assertSelectorTextContains('h1', $t->titre);
+            self::assertSelectorCount($t->produit ? 1 : 0, '.rubrique header .btn', $t->slug);
+            $vus = [...$vus, ...$page->filter('.resultats a')->extract(['href'])];
+        }
+        self::assertCount(\count(glob(\dirname(__DIR__, 2).'/contenu/guides/*.md')), array_unique($vus));
+        foreach ($vus as $u) {
+            $page = $this->client->request('GET', $u);
+            self::assertResponseIsSuccessful($u);
+            foreach ($page->filter('.texte a[href^="https://support.axishumain.fr/guides/"]')->extract(['href']) as $l) {
+                self::assertContains(parse_url($l, \PHP_URL_PATH), $vus, $u);
+            }
+        }
+        $this->client->request('GET', '/aide/inconnue');
+        self::assertResponseStatusCodeSame(404);
+    }
+
+    public function testLImportAjouteMetAJourEtRespecteLaConsole(): void
+    {
+        self::assertStringContainsString('Essai', $this->commande('app:aide:importer', ['--essai' => true])->getDisplay());
+        self::assertSame(0, $this->em()->getRepository(Guide::class)->count([]));
+        $this->commande('app:aide:importer');
+        self::assertMatchesRegularExpression('/0 ajoutés, 0 mis à jour, 0 laissés/', $this->commande('app:aide:importer')->getDisplay(), 'relancer ne change rien');
+
+        $de = fn (string $s): Guide => $this->em()->getRepository(Guide::class)->findOneBy(['slug' => $s]);
+        // « stock » : posé par un import plus ancien, jamais touché depuis. « coffre » : repris dans la console.
+        [$ancien, $repris] = [$de('demarrer-mon-stock'), $de('ouvrir-mon-coffre')];
+        $ancien->contenu = 'Ancien texte';
+        $ancien->importe = $ancien->empreinte();
+        $repris->contenu = 'Réécrit à la main';
+        $this->em()->flush();
+        self::assertMatchesRegularExpression('/0 ajoutés, 1 mis à jour, 1 laissés/', $this->commande('app:aide:importer')->getDisplay());
+        self::assertStringContainsString('Avec un fichier', $de('demarrer-mon-stock')->contenu);
+        self::assertSame('Réécrit à la main', $de('ouvrir-mon-coffre')->contenu);
+        $this->commande('app:aide:importer', ['--forcer' => true]);
+        self::assertStringContainsString('phrase secrète', $de('ouvrir-mon-coffre')->contenu);
+    }
+
     public function testLaRechercheTrouveAvecLesMotsDuClient(): void
     {
-        $this->commande('app:guides:installer');
+        $this->commande('app:aide:importer');
         foreach (['mot de passe' => 'Je n’arrive pas à me connecter', 'photos' => 'Changer un texte ou une photo', 'resilier' => 'Ma facture ou mon abonnement', 'domaine' => 'Mon nom de domaine ne mène plus à mon site'] as $q => $titre) {
             $this->client->request('GET', '/recherche', ['q' => $q]);
             self::assertSelectorTextContains('.resultats li:first-child a', $titre, $q);
@@ -68,7 +114,7 @@ final class PagesTest extends Socle
 
     public function testUnGuideNExecuteRienEtUnBrouillonResteCache(): void
     {
-        $this->commande('app:guides:installer');
+        $this->commande('app:aide:importer');
         $g = $this->em()->getRepository(Guide::class)->findOneBy(['slug' => 'nom-de-domaine']);
         $g->contenu = "<script>alert(1)</script>\n\n[piège](javascript:alert(1))";
         $this->em()->flush();
@@ -148,7 +194,7 @@ final class PagesTest extends Socle
 
     public function testEcrireUnGuidePuisLeSupprimer(): void
     {
-        $this->commande('app:guides:installer');
+        $this->commande('app:aide:importer');
         $this->connecter();
         $page = $this->client->request('GET', '/console/guides/nouveau');
         $theme = $page->filter('#guide_theme option')->eq(1)->attr('value');

@@ -1,4 +1,4 @@
 <form class="chercher" action="{{ path('recherche') }}" role="search">
-<label for="q">{{ libelle|default('Cherchez avec vos mots') }}</label>
-<div><input id="q" type="search" name="q" value="{{ q|default('') }}" maxlength="120" required placeholder="mot de passe, photo, facture"><button class="btn">Chercher</button></div>
+<label class="{{ visible|default(false) ? '' : 'cache' }}" for="q">Chercher dans l’aide</label>
+<div><input id="q" type="search" name="q" value="{{ q|default('') }}" maxlength="120" required placeholder="Votre question"><button class="btn">Chercher</button></div>
 </form>

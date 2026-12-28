@@ -1,0 +1,17 @@
+{# Les icônes reprennent le logo : un trait marine, un trait cyan, un point orange. #}
+{% set dessins = {
+'mon-site': ['M5 8h38v32H5z', 'M5 18h38', [34, 30]],
+'devis-factures': ['M9 5h20l10 10v28H9z', 'M17 21h14M17 29h7', [31, 34]],
+'reservation': ['M6 10h36v32H6z', 'M15 4v11M33 4v11', [31, 31]],
+'planning-equipe': ['M17 6a7 7 0 1 1 0 14 7 7 0 0 1 0-14zM5 42c0-9 5-14 12-14s12 5 12 14', 'M33 27c6 1 10 6 10 15', [34, 14]],
+'stock': ['M5 14l19-9 19 9v21l-19 9-19-9z', 'M6 15l18 8 18-8M24 23v20', [34, 30]],
+'assistants': ['M5 7h38v26H23l-10 9v-9H5z', 'M14 16h20M14 24h8', [32, 25]],
+'facture-electronique': ['M28 5H8v38h22', 'M19 24h23M34 15l9 9-9 9', [17, 14]],
+'coffre': ['M5 7h38v31H5zM13 38v6M35 38v6', 'M24 14a8.5 8.5 0 1 1 0 17 8.5 8.5 0 0 1 0-17z', [24, 22.5]],
+'rz-zero': ['M24 4l17 6v12c0 11-7 18-17 22C14 40 7 33 7 22V10z', 'M15 23l7 7 11-13', [39, 9]],
+'urgences': ['M24 6l20 35H4z', 'M24 19v9', [24, 34]],
+'mon-compte': ['M24 5a9 9 0 1 1 0 18 9 9 0 0 1 0-18zM7 43c0-10 7-15 17-15s17 5 17 15', 'M18 43h12', [38, 11]],
+'mes-demandes': ['M5 10h38v29H5z', 'M6 12l18 15 18-15', [39, 10]]
+} %}
+{% set d = dessins[slug]|default(['M8 6h32v36H8z', 'M16 17h16M16 25h9', [31, 33]]) %}
+<svg class="icone" viewBox="0 0 48 48" width="48" height="48" aria-hidden="true"><path class="i1" d="{{ d[0] }}"/><path class="i2" d="{{ d[1] }}"/><circle cx="{{ d[2][0] }}" cy="{{ d[2][1] }}" r="4.5"/></svg>

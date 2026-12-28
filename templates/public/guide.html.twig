@@ -4,14 +4,16 @@
 {% block contenu %}
 <div class="cadre lecture">
 <article>
-<p class="fil"><a href="{{ path('accueil') }}#t-{{ guide.theme.slug }}">{{ guide.theme.titre }}</a></p>
+<p class="fil"><a href="{{ path('accueil') }}">Accueil du support</a> <span aria-hidden="true">/</span> <a href="{{ path('rubrique', {slug: guide.theme.slug}) }}">{{ guide.theme.titre }}</a></p>
 {% if not guide.publie %}<p class="avis" role="status">Brouillon. Vous seul, connecté, voyez cette page.</p>{% endif %}
 <h1>{{ guide.titre }}</h1>
 <p class="chapo">{{ guide.resume }}</p>
 <div class="texte">{{ guide.contenu|guide }}</div>
 <p class="maj">Mis à jour le <time datetime="{{ guide.majLe|date('Y-m-d') }}">{{ guide.majLe|date }}</time>{% if is_granted('ROLE_AGENT') %}. <a href="{{ path('console_guide', {id: guide.id}) }}">Modifier ce guide</a>{% endif %}</p>
 </article>
-{% if voisins %}<aside aria-labelledby="t-voisins"><h2 id="t-voisins">Dans le même thème</h2><ul>{% for v in voisins %}<li><a href="{{ path('guide', {slug: v.slug}) }}">{{ v.titre }}</a></li>{% endfor %}</ul></aside>{% endif %}
+{% if voisins or guide.theme.lien %}<aside aria-labelledby="t-voisins"><h2 id="t-voisins">{{ guide.theme.titre }}</h2>
+{% if voisins %}<ul>{% for v in voisins %}<li><a href="{{ path('guide', {slug: v.slug}) }}">{{ v.titre }}</a></li>{% endfor %}</ul>{% endif %}
+{% if guide.theme.lien %}<a class="btn btn--clair" href="{{ guide.theme.lien }}">Ouvrir l’outil</a>{% endif %}</aside>{% endif %}
 </div>
 {{ include('public/_ecrire.html.twig') }}
 {% endblock %}

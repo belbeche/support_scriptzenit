@@ -44,6 +44,10 @@ class Guide
     #[ORM\Column]
     public int $rang = 0;
 
+    /** Ce que l'import a posé la dernière fois. Différent d'empreinte() : le guide a été repris dans la console. */
+    #[ORM\Column(length: 40, nullable: true)]
+    public ?string $importe = null;
+
     #[ORM\Column]
     private \DateTimeImmutable $majLe;
 
@@ -55,6 +59,12 @@ class Guide
     public function getId(): ?int
     {
         return $this->id;
+    }
+
+    /** Un formulaire renvoie des fins de ligne Windows : elles ne comptent pas comme un changement. */
+    public function empreinte(): string
+    {
+        return sha1(implode("\n", [$this->titre, $this->resume, (string) $this->theme?->slug, trim(str_replace("\r\n", "\n", $this->contenu))]));
     }
 
     public function getMajLe(): \DateTimeImmutable

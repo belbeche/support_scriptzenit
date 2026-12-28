@@ -30,7 +30,7 @@ Pour tirer un secret : `php -r "echo bin2hex(random_bytes(32));"`
 ```bash
 composer install --no-dev --optimize-autoloader
 php bin/console doctrine:migrations:migrate --no-interaction
-php bin/console app:guides:installer
+php bin/console app:aide:importer
 php bin/console asset-map:compile
 php bin/console cache:clear
 php bin/console app:agent vous@axishumain.fr "Votre prénom"

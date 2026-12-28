@@ -34,8 +34,8 @@ final class GuideRepository extends ServiceEntityRepository
             // « photos » doit trouver « photo ».
             $racine = mb_strlen($mot) > 4 ? rtrim($mot, 'sx') : $mot;
             $q->setParameter('m'.$i, '%'.addcslashes($racine, '%_\\').'%');
-            $score[] = "(CASE WHEN g.titre LIKE :m$i THEN 5 ELSE 0 END) + (CASE WHEN g.resume LIKE :m$i THEN 3 ELSE 0 END) + (CASE WHEN g.contenu LIKE :m$i THEN 1 ELSE 0 END)";
-            $filtre[] = "g.titre LIKE :m$i OR g.resume LIKE :m$i OR g.contenu LIKE :m$i";
+            $score[] = "(CASE WHEN g.titre LIKE :m$i THEN 5 ELSE 0 END) + (CASE WHEN t.titre LIKE :m$i THEN 4 ELSE 0 END) + (CASE WHEN g.resume LIKE :m$i THEN 3 ELSE 0 END) + (CASE WHEN g.contenu LIKE :m$i THEN 1 ELSE 0 END)";
+            $filtre[] = "g.titre LIKE :m$i OR t.titre LIKE :m$i OR g.resume LIKE :m$i OR g.contenu LIKE :m$i";
         }
 
         return $q->andWhere('('.implode(' OR ', $filtre).')')

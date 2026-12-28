@@ -1,2 +1,1 @@
-{% for t in themes %}<section aria-labelledby="t-{{ t.slug }}"><h3 id="t-{{ t.slug }}">{{ t.titre }}</h3>
-<ul>{% for g in t.publies %}<li><a href="{{ path('guide', {slug: g.slug}) }}">{{ g.titre }}</a></li>{% endfor %}</ul></section>{% endfor %}
+<ul class="outils-liste">{% for t in produits %}<li><a href="{{ path('rubrique', {slug: t.slug}) }}">{{ include('public/_icone.html.twig', {slug: t.slug}, with_context = false) }}<span><b>{{ t.titre }}</b>{{ t.resume }}</span></a></li>{% endfor %}</ul>

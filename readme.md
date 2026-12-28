@@ -13,7 +13,7 @@ Symfony 7.4, PHP 8.2 ou plus, MySQL ou MariaDB. Pas de Node, rien à compiler.
 composer install
 php bin/console doctrine:database:create --if-not-exists
 php bin/console doctrine:migrations:migrate
-php bin/console app:guides:installer
+php bin/console app:aide:importer
 php bin/console app:agent vous@exemple.fr "Votre prénom"
 php -S 127.0.0.1:8012 -t public
 ```
@@ -29,6 +29,12 @@ Le mot de passe s'affiche une seule fois. Changez-le dans « Mon compte ».
 3. Ce que le client écrit part aussitôt sur axishumain.fr, qui garde l'original, puis sa copie est rangée ici. Si axishumain.fr ne répond pas, son texte reste dans le formulaire.
 
 Une demande est à celui dont le numéro de compte (`dossier.client_ref`) correspond, jamais à une adresse e-mail. Le client ne voit ni les notes ni les réponses pas encore parties.
+
+## Les rubriques et les guides
+
+Une rubrique par outil d'axishumain.fr, plus trois rubriques générales. Les textes de départ sont dans `contenu/` : `themes.yaml` pour les rubriques, `guides/NN-adresse.md` pour les guides.
+
+`app:aide:importer` ajoute ce qui manque et met à jour ce qui a changé dans `contenu/`. Un texte repris dans la console n'est jamais remplacé, sauf avec `--forcer`. On peut la relancer sans risque.
 
 ## La liaison avec axishumain.fr
 
@@ -48,7 +54,9 @@ Chaque appel est signé, daté et ne sert qu'une fois. Ni téléphone, ni adress
 | `app:liaison:synchroniser --complet` | relit toutes les demandes |
 | `app:agent courriel "Nom"` | crée un agent, ou change son mot de passe |
 | `app:agent courriel --retirer` | retire un agent |
-| `app:guides:installer` | ajoute les guides de départ manquants, sans réécrire les autres |
+| `app:aide:importer` | importe les rubriques et les guides de `contenu/` |
+| `app:aide:importer --essai` | montre ce qui changerait, sans rien enregistrer |
+| `app:aide:importer --forcer` | remplace aussi ce qui a été modifié dans la console |
 
 `src/Liaison/Signature.php` est le jumeau de `src/Support/Signature.php` dans portfolio_wee : on change les deux ensemble.
 

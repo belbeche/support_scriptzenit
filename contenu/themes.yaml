@@ -1,4 +1,14 @@
-- { slug: urgences, titre: Quand ça ne marche plus }
-- { slug: mon-site, titre: Modifier mon site }
-- { slug: mon-compte, titre: Mon compte et mes factures }
-- { slug: mes-demandes, titre: Mes demandes }
+# L'aide, rubrique par rubrique, dans l'ordre d'affichage.
+# « produit: true » : la rubrique apparaît parmi les outils, avec son bouton vers axishumain.fr.
+- { slug: urgences, titre: Quand ça ne marche plus, resume: "Un site en panne, une adresse qui ne répond plus : quoi vérifier, et comment nous prévenir." }
+- { slug: mon-site, titre: Site internet, produit: true, lien: "https://axishumain.fr/atelier", resume: "Créer votre site, changer un texte ou une photo, lire les demandes reçues." }
+- { slug: devis-factures, titre: Devis et factures, produit: true, lien: "https://axishumain.fr/mon-entreprise/devis", resume: "Envoyer un devis, le transformer en facture, être payé en ligne." }
+- { slug: reservation, titre: Réservation en ligne, produit: true, lien: "https://axishumain.fr/mon-entreprise/reservations", resume: "Ouvrir votre page, régler vos horaires, confirmer ou annuler." }
+- { slug: planning-equipe, titre: Planning et équipe, produit: true, lien: "https://axishumain.fr/mon-entreprise/planning", resume: "Placer une intervention, donner une tâche, noter une absence." }
+- { slug: stock, titre: Stock, produit: true, lien: "https://axishumain.fr/mon-entreprise/stock", resume: "Importer vos articles, scanner, savoir quoi commander." }
+- { slug: assistants, titre: Assistants, produit: true, lien: "https://axishumain.fr/mon-entreprise/assistants", resume: "Faire préparer une réponse ou une relance, puis la relire." }
+- { slug: facture-electronique, titre: Facture électronique, produit: true, lien: "https://axishumain.fr/mon-entreprise/transformation", resume: "Les dates à retenir, les étapes, le choix de la plateforme agréée." }
+- { slug: coffre, titre: Coffre, produit: true, lien: "https://axishumain.fr/coffre", resume: "Ranger un document sensible, en recevoir un, retrouver l’accès." }
+- { slug: rz-zero, titre: RZ-Zero, produit: true, lien: "https://rz-zero.axishumain.fr/espace/", resume: "Protéger vos ordinateurs et votre site, vérifier un RIB qui change." }
+- { slug: mon-compte, titre: Mon compte et mes factures, resume: "Se connecter, changer de formule, garder une copie, arrêter." }
+- { slug: mes-demandes, titre: Mes demandes, resume: "Écrire au support, suivre une réponse, continuer l’échange." }
